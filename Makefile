@@ -114,6 +114,7 @@ help:
 	@echo "  make vet           go vet ./..."
 	@echo "  make test          go test ./..."
 	@echo "  make audit         run the supply-chain scan"
+	@echo "  make changelog-check  fail if a feat/fix commit has no matching Unreleased entry"
 	@echo "  make ci-local      run everything CI runs, in CI's order (skips are listed with their reason; CI_LOCAL_FLAGS=-strict fails on them)"
 	@echo "  make ci-local-check  fail if a workflow job or step is not classified in scripts/cilocal/manifest.json"
 	@echo "  make coverage      measure coverage and enforce the per-package floors"
@@ -513,9 +514,6 @@ wasm-budget: build wasm
 
 changelog-check:
 	go run ./scripts/changelog-check/main.go CHANGELOG.md
-
-audit:
-	./scripts/supply-chain-scan.sh origin/main HEAD
 
 clean:
 	rm -rf $(BIN_DIR) _site wasm/dist wasm/ts/dist wasm/ts/node_modules .venv-parity
