@@ -1,10 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- Fix #664, #661 and #662: chore: a make target for the supply-chain scan (+2
-  more) (#664, #661, #662)
-
 All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
@@ -33,6 +28,18 @@ this project adheres to
 - Fix #660: docs: document the ci-local manifest's classification vocabulary
 
 ### Added
+
+- Add a `make audit` target that runs the supply-chain scan the pre-merge audit
+  uses, so a contributor can run the same scan locally that CI runs. (#664, PR
+  #704)
+- Ignore the supply-chain scan's generated report in `.gitignore` so a local
+  `make audit` cannot commit its output. (#661, PR #704)
+- Strengthen CI's action-pinning check to require a full 40-character commit
+  SHA. It previously matched `@v<digit>`, so `@main`, `@master` or any branch
+  name passed it, and it is now anchored to real `uses:` keys so it no longer
+  matches its own source line. The two mutable `codeql-action` refs are pinned
+  to a SHA, and a `codeql-action` Dependabot group keeps them moving together.
+  (#662, PR #704)
 
 - Add runnable Go documentation examples across signers, policy, and threshold
   signing. (#652, #653, #655, #654, PR #703)
