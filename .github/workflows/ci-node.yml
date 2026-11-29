@@ -122,6 +122,7 @@ jobs:
   source-fallback:
     name: node binding source-build fallback
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
@@ -169,6 +170,7 @@ jobs:
     name: packed tarball installs with no go toolchain
     needs: node
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # A container with no Go toolchain, because that is the install this change
     # exists to make work. Hiding Go on a hosted runner would prove the same
     # thing less directly.
