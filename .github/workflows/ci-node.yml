@@ -118,6 +118,10 @@ jobs:
           name: node-prebuild-${{ matrix.platform }}
           path: bindings/node/prebuilds/
           if-no-files-found: error
+          # Issue #639: a pull-request artifact is built from untrusted
+          # fork code, so it is kept for the shortest useful window; a main
+          # build is kept long enough to bisect a regression against.
+          retention-days: ${{ github.event_name == 'pull_request' && 7 || 30 }}
 
   source-fallback:
     name: node binding source-build fallback
