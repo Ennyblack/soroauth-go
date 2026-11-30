@@ -30,8 +30,8 @@ permissions:
 
 jobs:
   reproduce:
-    name: rebuild and compare checksums
-    timeout-minutes: 20
+    name: reproducible build check
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       # Resolve which release to check. On a `release` event, or a manual run

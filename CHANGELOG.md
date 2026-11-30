@@ -29,6 +29,8 @@ this project adheres to
 
 ### Added
 
+- Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
+  in `scripts/cilocal` tests. (#663, PR #706)
 - Give every job in every workflow a job-level `timeout-minutes`, and enforce it
   with a meta-check in `scripts/cilocal` so a job added without one fails the
   build. GitHub's default for a job that omits it is the 6-hour runner maximum,
