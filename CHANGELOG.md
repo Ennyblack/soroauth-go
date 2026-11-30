@@ -29,6 +29,8 @@ this project adheres to
 
 ### Added
 
+- Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
+  in `scripts/cilocal` tests. (#663, PR #706)
 - Extend the golden vector set to 30 cases, covering all four credential arms
   across the contract-fn, create-contract and create-contract-v2 invocation
   types, plus boundary cases (empty argument lists, expiration 1 and the
