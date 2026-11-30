@@ -31,6 +31,14 @@ this project adheres to
 
 - Add `timeout-minutes` bounds to CI workflow jobs and enforce workflow timeouts
   in `scripts/cilocal` tests. (#663, PR #706)
+- Give every job in every workflow a job-level `timeout-minutes`, and enforce it
+  with a meta-check in `scripts/cilocal` so a job added without one fails the
+  build. GitHub's default for a job that omits it is the 6-hour runner maximum,
+  so one hung job otherwise holds a runner for six hours. The check reads the
+  workflows through the package's own parser, rejects a step-level
+  `timeout-minutes` as a substitute for the job-level one, holds each job to a
+  120-minute ceiling, and fails rather than passing vacuously if it parses no
+  jobs. (#663, PR #705)
 - Add a `make audit` target that runs the supply-chain scan against
   `origin/main..HEAD`, so a contributor can run locally the scan that the
   required `security / supply chain scan` check runs. It calls the script
