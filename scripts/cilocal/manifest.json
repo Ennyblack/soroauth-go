@@ -612,6 +612,11 @@
           "skip": "opens a GitHub issue with the run's token"
         }
       }
+    },
+    "ci-adapters.yml/azurekv": {
+      "requires": [
+        "go"
+      ]
     }
   }
 }
