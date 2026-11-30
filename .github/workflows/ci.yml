@@ -113,8 +113,6 @@ jobs:
         run: node docs/diagrams/render.mjs --check
       - name: man page is up to date
         run: make man-check
-      - name: supply-chain audit
-        run: make audit
 
   golden-drift:
     name: golden vectors are reproducible

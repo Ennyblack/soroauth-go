@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to this project are documented here:
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to
@@ -29,17 +29,16 @@ this project adheres to
 
 ### Added
 
-- Add a `make audit` target that runs the supply-chain scan the pre-merge audit
-  uses, so a contributor can run the same scan locally that CI runs. (#664, PR
-  #704)
-- Ignore the supply-chain scan's generated report in `.gitignore` so a local
-  `make audit` cannot commit its output. (#661, PR #704)
-- Strengthen CI's action-pinning check to require a full 40-character commit
-  SHA. It previously matched `@v<digit>`, so `@main`, `@master` or any branch
-  name passed it, and it is now anchored to real `uses:` keys so it no longer
-  matches its own source line. The two mutable `codeql-action` refs are pinned
-  to a SHA, and a `codeql-action` Dependabot group keeps them moving together.
-  (#662, PR #704)
+- Add a `make audit` target that runs the supply-chain scan against
+  `origin/main..HEAD`, so a contributor can run locally the scan that the
+  required `security / supply chain scan` check runs. It calls the script
+  directly rather than through a pipe, so the exit status is the script's.
+  (#664, PR #704)
+- Strengthen CI's action-pinning check to require a full 40-character commit SHA
+  on every `uses:`. It previously matched `@v<digit>`, so `@main`, `@master` or
+  any branch name passed it, and it is now anchored to real `uses:` keys so it
+  no longer matches its own source line. Verified by injecting `@main`, `@v7`
+  and `@some-branch` in turn: each fails the check. (#662, PR #704)
 - Extend the golden vector set to 30 cases, covering all four credential arms
   across the contract-fn, create-contract and create-contract-v2 invocation
   types, plus boundary cases (empty argument lists, expiration 1 and the

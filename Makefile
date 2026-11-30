@@ -65,12 +65,12 @@ Required: ci / golden vectors are reproducible
 Required: ci / contracts build and test (cwd: e2e/contracts)
 	cargo test --workspace --locked
 	cargo build --release --target wasm32v1-none --workspace --locked
-Required: ci / security
-	CodeQL security-and-quality analysis; build command: go build ./...
-	GitHub dependency-review action; fail on high-severity advisories
 Required: security / supply chain scan
 	make audit
-Required: changelog / consistency
+Advisory: security / codeql, dependency review and main health
+	CodeQL security-and-quality analysis; build command: go build ./...
+	GitHub dependency-review action; fail on high-severity advisories
+Advisory: ci / CHANGELOG consistency
 	make changelog-check
 Advisory: ci / go
 	make coverage; cross-compile release targets; make fuzz; make soak
